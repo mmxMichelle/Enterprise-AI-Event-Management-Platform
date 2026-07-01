@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}AI Chat | Enterprise AI Event Management Platform{% endblock %}
+
+{% block content %}
+
+<section class="chat-box">
+    <h1>AI Chat Interface Preview</h1>
+
+    <p>
+        This is the future AI chatbot page. Today, it is only a static HTML interface.
+        Later, we will connect it to Django Forms, REST APIs, the OpenAI API, and RAG.
+    </p>
+
+    <div class="message user">
+        I need help planning an enterprise event.
+    </div>
+
+    <div class="message ai">
+        Sure. In the future, I will help you plan schedules, tasks, resources,
+        attendee communication, and risk management.
+    </div>
+
+    <div class="input-row">
+        <input type="text" placeholder="Chat input will be enabled in a later lesson..." disabled>
+        <button disabled>Send</button>
+    </div>
+</section>
+
+{% endblock %}

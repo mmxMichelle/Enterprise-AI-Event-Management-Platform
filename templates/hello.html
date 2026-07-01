@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}About | Enterprise AI Event Management Platform{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Hello, {{ name }}</h1>
+
+    <p>
+        You are learning as a {{ role }}.
+    </p>
+
+    <p>
+        Current project:
+        <strong>{{ project_name }}</strong>
+    </p>
+
+    <p>
+        Today, you moved from plain HTTP responses to real HTML templates.
+        This is the first step toward building a real web application.
+    </p>
+
+    <a class="button" href="/">Back to Home</a>
+</section>
+
+{% endblock %}
