@@ -5,26 +5,92 @@
 {% block content %}
 
 <section class="chat-box">
-    <h1>AI Chat Interface Preview</h1>
+    <h1>AI Chat Interface</h1>
 
     <p>
-        This is the future AI chatbot page. Today, it is only a static HTML interface.
-        Later, we will connect it to Django Forms, REST APIs, the OpenAI API, and RAG.
+        This page now connects to the Django backend API. When you submit a question,
+        JavaScript sends a POST request to <code>/api/chat-preview/</code>, and the backend
+        returns a JSON response.
     </p>
 
-    <div class="message user">
-        I need help planning an enterprise event.
-    </div>
-
-    <div class="message ai">
-        Sure. In the future, I will help you plan schedules, tasks, resources,
-        attendee communication, and risk management.
+    <div id="chat-messages">
+        <div class="message ai">
+            Hello. I am a simulated AI assistant. Ask me how AI can support enterprise event planning.
+        </div>
     </div>
 
     <div class="input-row">
-        <input type="text" placeholder="Chat input will be enabled in a later lesson..." disabled>
-        <button disabled>Send</button>
+        <input
+            id="question-input"
+            type="text"
+            placeholder="Type your question here..."
+        >
+        <button id="send-button">Send</button>
     </div>
 </section>
+
+<script>
+    const questionInput = document.getElementById("question-input");
+    const sendButton = document.getElementById("send-button");
+    const chatMessages = document.getElementById("chat-messages");
+
+    function addMessage(text, sender) {
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("message");
+        messageDiv.classList.add(sender);
+        messageDiv.textContent = text;
+        chatMessages.appendChild(messageDiv);
+    }
+
+    async function sendQuestion() {
+        const question = questionInput.value.trim();
+
+        if (!question) {
+            addMessage("Please enter a question before sending.", "ai");
+            return;
+        }
+
+        addMessage(question, "user");
+        questionInput.value = "";
+
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending...";
+
+        try {
+            const response = await fetch("/api/chat-preview/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    question: question
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                addMessage("Error: " + data.error, "ai");
+                return;
+            }
+
+            addMessage(data.answer, "ai");
+
+        } catch (error) {
+            addMessage("Network error: unable to contact the backend API.", "ai");
+        } finally {
+            sendButton.disabled = false;
+            sendButton.textContent = "Send";
+        }
+    }
+
+    sendButton.addEventListener("click", sendQuestion);
+
+    questionInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            sendQuestion();
+        }
+    });
+</script>
 
 {% endblock %}

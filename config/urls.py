@@ -20,7 +20,12 @@ from backend import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+
     path("", views.home, name="home"),
     path("hello/", views.hello, name="hello"),
     path("chat/", views.chat, name="chat"),
+
+    path("api/health/", views.api_health, name="api_health"),
+    path("api/events/", views.api_events, name="api_events"),
+    path("api/chat-preview/", views.api_chat_preview, name="api_chat_preview"),
 ]
